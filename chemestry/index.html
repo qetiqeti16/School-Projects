@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Periodic Table</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="controls">
+  <button class="toggle is-active" id="btn-table">ტაბულა</button>
+  <button class="toggle" id="btn-sphere">სფერო</button>
+  <button class="toggle" id="btn-helix">სპირალი</button>
+  <button class="toggle" id="btn-grid">ბლოკი</button>
+</div>
+
+<div id="scene">
+  <div id="scene-content" data-layout="table"></div>
+</div>
+
+<div id="tooltip"></div>
+
+<div id="modal-overlay">
+  <div id="modal">
+    <div id="modal-header">
+      <div class="modal-symbol-box">
+        <div class="mn" id="m-number"></div>
+        <div class="ms" id="m-symbol"></div>
+        <div class="mm" id="m-mass"></div>
+      </div>
+      <div class="modal-title-block">
+        <h2 id="m-name"></h2>
+        <p id="m-meta"></p>
+      </div>
+      <button id="modal-close">✕</button>
+    </div>
+    <div id="modal-body">
+      <div class="modal-section">
+        <div class="modal-section-title">1. ზოგადი დახასიათება</div>
+        <div class="modal-section-body" id="m-s1"></div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">2. ფიზიკური თვისებები</div>
+        <div class="modal-section-body" id="m-s2"></div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">3. ქიმიური თვისებები</div>
+        <div class="modal-section-body" id="m-s3"></div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">4. გავრცელება და მიღება</div>
+        <div class="modal-section-body" id="m-s4"></div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">5. გამოყენება და ბიოლოგიური როლი</div>
+        <div class="modal-section-body" id="m-s5"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

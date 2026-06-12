@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ზაქარია ფალიაშვილი</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grain"></div>
+
+  <header class="main-header">
+    <div class="logo">ზ. ფალიაშვილი</div>
+    <nav>
+      <ul>
+        <li><a href="#biography">ბიოგრაფია</a></li>
+        <li><a href="#music">მუსიკა</a></li>
+        <li><a href="#opera">ოპერა</a></li>
+        <li><a href="#anthem">ჰიმნი</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="biography" class="hero-section">
+      <div class="hero-bg-text">PALIASHVILI</div>
+      <div class="content-wrapper">
+        <div class="text-side">
+          <span class="location">ქუთაისი · თბილისი · 1871-1933</span>
+          <h1 class="main-title">ზაქარია<br>ფალიაშვილი</h1>
+          <p class="dates">ქართული ოპერის<br><em>მამამთავარი</em></p>
+          <div class="description">
+            <p>ზაქარია პეტრეს ძე ფალიაშვილი — კომპოზიტორი, დირიჟორი და პედაგოგი. მისმა სამ ოპერამ ქართული მუსიკალური კულტურა სამუდამოდ შეცვალა.</p>
+            <p>საეკლესიო გუნდიდან მოსკოვის კონსერვატორიამდე — ეს ცხოვრება მუსიკისადმი სრული თავდადების ამბავია.</p>
+          </div>
+          <div class="hero-actions">
+            <a href="#music" class="btn-primary">შემოქმედება <span>→</span></a>
+            <a href="#opera" class="btn-ghost">ოპერები</a>
+          </div>
+        </div>
+        <div class="image-side">
+          <div class="portrait-frame">
+            <div class="frame-corner tl"></div>
+            <div class="frame-corner tr"></div>
+            <div class="frame-corner bl"></div>
+            <div class="frame-corner br"></div>
+            <img src="zakaria.jpg" alt="ზაქარია ფალიაშვილი" class="hero-image"
+              onerror="this.style.display='none'; document.querySelector('.portrait-fallback').style.display='flex';">
+            <div class="portrait-fallback"><span>♩</span><p>ზ. ფ.</p></div>
+            <div class="portrait-caption">ზაქარია ფალიაშვილი</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="music" class="content-section">
+      <div class="section-rule">
+        <span class="rule-num">II</span>
+        <span class="rule-line"></span>
+        <span class="rule-orn">✦</span>
+      </div>
+      <div class="container">
+        <h2 class="section-title">მუსიკა</h2>
+        <div class="section-intro">
+          <p>ფალიაშვილის შემოქმედება ქართულ ხალხურ სულსა და ევროპულ კლასიკურ ფორმას შორის განუმეორებელ სინთეზს წარმოადგენს.</p>
+        </div>
+        <div class="music-grid">
+          <div class="music-card"><div class="music-card-num">01</div><h3>ვოკალური შემოქმედება</h3><p>რომანსები, სიმღერები და ქართული ხალხური მელოდიების ჩანაწერები.</p></div>
+          <div class="music-card"><div class="music-card-num">02</div><h3>საგუნდო ნაწარმოებები</h3><p>სასულიერო და საერო გუნდური კომპოზიციები.</p></div>
+          <div class="music-card"><div class="music-card-num">03</div><h3>ოპერული მუსიკა</h3><p>სამი ოპერა, სამი სამყარო — ტრაგიკული, ლირიკული, კომიკური.</p></div>
+        </div>
+
+        <div class="player-box">
+          <div class="player-label" id="playerLabel">♩ &nbsp; მოუსმინეთ შემოქმედებას</div>
+          <div class="yt-frame"><div id="ytPlayer"></div></div>
+          <div id="ytList"></div>
+        </div>
+
+        <a href="#" class="back-to-top">↑ &nbsp; დასაწყისში დაბრუნება</a>
+      </div>
+    </section>
+
+    <section id="opera" class="content-section opera-section">
+      <div class="section-rule"><span class="rule-num">III</span><span class="rule-line"></span><span class="rule-orn">✦</span></div>
+      <div class="container">
+        <h2 class="section-title">ოპერა</h2>
+        <div class="section-intro"><p>სამი ოპერა — ეს ფალიაშვილის მთელი ცხოვრების ნაყოფია.</p></div>
+        <div class="opera-list">
+          <article class="opera-item">
+            <div class="opera-num">I</div>
+            <div class="opera-body">
+              <div class="opera-meta"><span class="opera-year">1919</span><span class="opera-divider">·</span><span class="opera-acts">სამ მოქმედებად</span></div>
+              <h3 class="opera-name">აბესალომ და ეთერი</h3>
+              <p class="opera-desc">პირველი ეროვნული ოპერა ქართული ლიბრეტოთი.</p>
+              <div class="opera-tag">ტრაგედია</div>
+            </div>
+          </article>
+          <article class="opera-item">
+            <div class="opera-num">II</div>
+            <div class="opera-body">
+              <div class="opera-meta"><span class="opera-year">1923</span><span class="opera-divider">·</span><span class="opera-acts">ოთხ მოქმედებად</span></div>
+              <h3 class="opera-name">დაისი</h3>
+              <p class="opera-desc">ოპერა ტრაგიკული სიყვარულის შესახებ</p>
+              <div class="opera-tag">ლირიკა</div>
+            </div>
+          </article>
+          <article class="opera-item">
+            <div class="opera-num">III</div>
+            <div class="opera-body">
+              <div class="opera-meta"><span class="opera-year">1928</span><span class="opera-divider">·</span><span class="opera-acts">სამ მოქმედებად</span></div>
+              <h3 class="opera-name">ლატავრა</h3>
+              <p class="opera-desc">ერთადერთი კომიკური ოპერა.</p>
+              <div class="opera-tag">კომედია</div>
+            </div>
+          </article>
+        </div>
+        <a href="#" class="back-to-top">↑ &nbsp; დასაწყისში დაბრუნება</a>
+      </div>
+    </section>
+
+    <section id="anthem" class="content-section anthem-section">
+      <div class="section-rule"><span class="rule-num">IV</span><span class="rule-line"></span><span class="rule-orn">✦</span></div>
+      <div class="container">
+        <h2 class="section-title">ჰიმნი</h2>
+        <div class="section-intro"><p>საქართველოს სახელმწიფო ჰიმნი "თავისუფლება" — ზაქარია ფალიაშვილის მუსიკაზეა დაწერილი.</p></div>
+        <div class="anthem-block">
+          <div class="anthem-emblem">✦</div>
+          <blockquote class="anthem-quote"><p>„დიდება თავისუფლებას, თავისუფლებას დიდება!" </p></blockquote>
+          <div class="anthem-facts">
+            <div class="fact-item"><span class="fact-num">1918</span><span class="fact-label"> საქართველოს დემოკრატიული რესპუბლიკის<br><br>გამოცხადებისას მიღებული ჰიმნი </span></div>
+            <div class="fact-divider"></div> 
+            <br>
+            <div class="fact-item"><span class="fact-num">2004</span><span class="fact-label"> ხელახლა დამტკიცდა,როგორც<br><br>საქართველოს სახელმწიფო ჰიმნი</span></div> 
+          </div>
+        </div>
+        <a href="#" class="back-to-top">↑ &nbsp; დასაწყისში დაბრუნება</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="main-footer">
+    <div class="footer-orn">✦ ✦ ✦</div>
+    <p class="footer-name">ზაქარია პეტრეს ძე ფალიაშვილი</p>
+    <p class="footer-dates">ქუთაისი · 1871 &nbsp;—&nbsp; თბილისი · 1933</p>
+  </footer>
+
+  
+  <button id="spOpenBtn" onclick="openPanel()">⚙️ მუსიკის პარამეტრები</button>
+
+  <div id="settingsPanel" style="display:none">
+    <div class="sp-header">
+      <span class="sp-title">⚙️ მუსიკის მართვა</span>
+      <button class="sp-close" onclick="closePanel()">✕ დახურვა</button>
+    </div>
+
+    <div class="sp-tabs">
+      <button class="sp-tab active" onclick="showTab('tab-add', this)">➕ დამატება</button>
+      <button class="sp-tab" onclick="showTab('tab-list', this)">🎵 სია</button>
+      <button class="sp-tab" onclick="showTab('tab-settings', this)">🎛️ პარამეტრები</button>
+      <button class="sp-tab" onclick="showTab('tab-share', this)">🔗 გაზიარება</button>
+    </div>
+
+    <div id="tab-add" class="sp-tab-body">
+      <div class="sp-section-title">YouTube ბმული ჩასვით და დაამატეთ სიაში</div>
+      <div class="sp-row">
+        <div class="sp-field">
+          <label>სიმღერის სახელი</label>
+          <input type="text" id="newTitle" placeholder="მაგ: დაისი " />
+        </div>
+        <div class="sp-field">
+          <label>YouTube ბმული (Ctrl+V)</label>
+          <input type="text" id="newUrl" placeholder="https://youtube/..." />
+        </div>
+        <button class="sp-btn green" onclick="addVideo()">+ დამატება</button>
+      </div>
+      <div id="addMsg" class="sp-msg"></div>
+      <div style="margin-top:1rem;font-size:12px;color:#666;">
+      </div>
+    </div>
+
+
+    <div id="tab-list" class="sp-tab-body" style="display:none">
+      <div class="sp-section-title">ვიდეოების სია — სახელის შეცვლა, გადაწყობა, წაშლა</div>
+      <div id="spList"></div>
+      <div style="margin-top:1rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <button class="sp-btn red" onclick="clearAll()">🗑️ სრულად გასუფთავება</button>
+        <button class="sp-btn blue" onclick="resetDefault()">↺ საწყის მდგომარეობაზე დაბრუნება</button>
+      </div>
+    </div>
+
+    <div id="tab-settings" class="sp-tab-body" style="display:none">
+      <div class="sp-section-title">🎛️ პლეერის პარამეტრები</div>
+      <div class="sp-params">
+        <label class="sp-check"><input type="checkbox" id="autoNext" checked onchange="saveSettings()" /> ავტომატურად გადართვა შემდეგ ვიდეოზე</label>
+        <label class="sp-check"><input type="checkbox" id="shuffle" onchange="saveSettings()" /> 🔀 შემთხვევითი თანმიმდევრობა (Shuffle)</label>
+        <label class="sp-check"><input type="checkbox" id="loopOne" onchange="saveSettings()" /> 🔁 ერთი ვიდეოს გამეორება (Loop)</label>
+      </div>
+      <div style="margin-top:1.5rem" class="sp-section-title">✏️ პლეერის სათაური</div>
+      <div class="sp-row">
+        <div class="sp-field" style="flex:1">
+          <label>ტექსტი პლეერზე</label>
+          <input type="text" id="labelText" value="♩   მოუსმინეთ შემოქმედებას" />
+        </div>
+        <button class="sp-btn blue" onclick="saveLabel()">შენახვა</button>
+      </div>
+      <div style="margin-top:1.5rem" class="sp-section-title">🎨 პლეერის სათაურის ფერი</div>
+      <div class="sp-row" style="align-items:center">
+        <label style="font-size:13px;color:#aaa">ფერის არჩევა:</label>
+        <input type="color" id="accentColor" value="#b8963e" onchange="changeAccent(this.value)" style="width:44px;height:36px;border:none;background:none;cursor:pointer;" />
+        <button class="sp-btn gold" onclick="changeAccent(document.getElementById('accentColor').value)">გამოყენება</button>
+        <button class="sp-btn" style="background:#333;color:#aaa" onclick="changeAccent('#b8963e');document.getElementById('accentColor').value='#b8963e'">↺ ნაგულისხმევი</button>
+      </div>
+    </div>
+
+    <div id="tab-share" class="sp-tab-body" style="display:none">
+      <div class="sp-section-title">🔗 ბმულის გაზიარება მეგობართან</div>
+      <p style="font-size:13px;color:#aaa;margin-bottom:1rem;">
+        ღილაკზე დაჭერით გენერირდება სპეციალური ბმული — მასში ჩაშენებულია თქვენი ყველა ვიდეო.
+        გაუგზავნეთ მეგობარს და ის ზუსტად იმავე სიას ნახავს!
+      </p>
+      <button class="sp-btn green" onclick="generateShareLink()" style="font-size:14px;padding:10px 20px;">🔗 ბმულის გენერირება</button>
+      <div id="shareLinkBox" style="display:none;margin-top:1rem;">
+        <div class="sp-section-title" style="color:#6bff9e">✓ ბმული მზადაა — დააკოპირეთ:</div>
+        <div style="display:flex;gap:0.5rem;margin-top:0.5rem;">
+          <input type="text" id="shareLink" readonly style="flex:1;background:#1a1a1a;border:1px solid #444;border-radius:3px;color:#e0e0e0;font-size:12px;padding:8px;font-family:monospace;" />
+          <button class="sp-btn blue" onclick="copyLink()">📋 კოპირება</button>
+        </div>
+        <div id="copyMsg" class="sp-msg" style="margin-top:6px;"></div>
+        <p style="font-size:11px;color:#555;margin-top:0.75rem;">
+          ⚠️ ეს ბმული მუშაობს მხოლოდ იმ სერვერზე სადაც სიტი ჰოსტინგდება (არა localhost-ზე)
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

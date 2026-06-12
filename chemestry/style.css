@@ -1,0 +1,316 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --card-size: 62px;
+      --gap: 4px;
+      --transition: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+      background: var(--bg);
+      color: #fff;
+      font-family: 'Share Tech Mono', monospace;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 18px 0 10px;
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: linear-gradient(to bottom, #0a0a0fdd, transparent);
+    }
+
+    .toggle {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 13px;
+      padding: 6px 20px;
+      border: 1px solid #333;
+      border-radius: 4px;
+      background: transparent;
+      color: #888;
+      cursor: pointer;
+      transition: all 0.25s;
+      letter-spacing: 1px;
+    }
+    .toggle:hover { border-color: #0f0; color: #0f0; }
+    .toggle.is-active {
+      background: #1a1a1a;
+      border-color: #0f0;
+      color: #0f0;
+      box-shadow: 0 0 12px #0f04;
+    }
+
+    #scene {
+      perspective: 1200px;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 60px;
+    }
+
+    #scene-content {
+      position: relative;
+      transform-style: preserve-3d;
+    }
+
+    .element {
+      position: absolute;
+      width: var(--card-size);
+      height: var(--card-size);
+      border: 1px solid currentColor;
+      border-radius: 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition:
+        transform var(--transition),
+        opacity var(--transition),
+        box-shadow 0.25s;
+      font-family: 'Share Tech Mono', monospace;
+      overflow: hidden;
+      background: #0a0a0f;
+    }
+
+    .element::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: currentColor;
+      opacity: 0.08;
+    }
+
+    .element:hover {
+      box-shadow: 0 0 18px currentColor, 0 0 40px currentColor;
+      z-index: 10;
+      transform: scale(1.15) !important;
+    }
+
+    .element-number {
+      font-size: 9px;
+      opacity: 0.6;
+      align-self: flex-end;
+      padding-right: 5px;
+      line-height: 1;
+    }
+    .element-symbol {
+      font-size: 22px;
+      font-weight: 700;
+      font-family: 'Orbitron', sans-serif;
+      line-height: 1;
+    }
+    .element-title {
+      font-size: 7.5px;
+      opacity: 0.75;
+      text-align: center;
+      padding: 0 2px;
+    }
+    .element-description {
+      font-size: 9px;
+      opacity: 0.5;
+    }
+
+
+    .element[data-category="ინერტული გაზი"]         { color: #ff4444; }
+    .element[data-category="არამეტალი"]             { color: #ff8800; }
+    .element[data-category="ჰალოგენი"]              { color: #ff6666; }
+    .element[data-category="ალკალური მეტალი"]       { color: #ffdd00; }
+    .element[data-category="ტუტემიწა მეტალი"]       { color: #88ff00; }
+    .element[data-category="მეტალოიდი"]             { color: #00ffaa; }
+    .element[data-category="გარდამავალი მეტალი"]    { color: #00ff44; }
+    .element[data-category="პოსტგარდამავალი მეტალი"]{ color: #00ccff; }
+    .element[data-category="ლანთანოიდი"]            { color: #aa44ff; }
+    .element[data-category="აქტინოიდი"]             { color: #ff44aa; }
+    .element[data-category="უცნობი"]                { color: #666; }
+
+
+    #scene-content[data-layout="table"] .element {
+      position: absolute;
+      opacity: 1;
+    }
+
+    #scene-content[data-layout="sphere"] {
+      width: 0; height: 0;
+    }
+
+    #scene-content[data-layout="helix"] {
+      width: 0; height: 0;
+    }
+
+    #scene-content[data-layout="grid"] {
+      width: 0; height: 0;
+    }
+    .element.special-element {
+      animation: pulseSpecial 2s ease-in-out infinite;
+      z-index: 5;
+    }
+    .element.special-element::after {
+      content: '★';
+      position: absolute;
+      top: 2px; left: 4px;
+      font-size: 8px;
+      color: gold;
+      opacity: 0.9;
+    }
+    @keyframes pulseSpecial {
+      0%, 100% { box-shadow: 0 0 10px currentColor, 0 0 25px currentColor; }
+      50%       { box-shadow: 0 0 20px currentColor, 0 0 50px currentColor, 0 0 80px currentColor; }
+    }
+
+    #modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 500;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+    }
+    #modal-overlay.open { display: flex; }
+
+    #modal {
+      background: #0d0d14;
+      border: 1px solid var(--modal-color, #00ccff);
+      border-radius: 8px;
+      width: min(760px, 95vw);
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 0 40px var(--modal-color, #00ccff), 0 0 80px rgba(0,0,0,0.8);
+      font-family: 'Share Tech Mono', monospace;
+      color: #ddd;
+      scrollbar-width: thin;
+      scrollbar-color: var(--modal-color, #00ccff) #111;
+    }
+
+    #modal-header {
+      position: sticky;
+      top: 0;
+      background: #0d0d14;
+      border-bottom: 1px solid var(--modal-color, #00ccff);
+      padding: 20px 24px 16px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      z-index: 10;
+    }
+
+    .modal-symbol-box {
+      width: 72px; height: 72px;
+      border: 2px solid var(--modal-color, #00ccff);
+      border-radius: 6px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      flex-shrink: 0;
+      color: var(--modal-color, #00ccff);
+      background: rgba(0,204,255,0.06);
+      box-shadow: 0 0 16px var(--modal-color, #00ccff);
+    }
+    .modal-symbol-box .mn { font-size: 10px; opacity: 0.6; align-self: flex-end; padding-right: 6px; }
+    .modal-symbol-box .ms { font-family: 'Orbitron', sans-serif; font-size: 28px; font-weight: 700; line-height: 1; color: var(--modal-color, #00ccff); }
+    .modal-symbol-box .mm { font-size: 9px; opacity: 0.5; }
+
+    .modal-title-block h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 22px;
+      color: var(--modal-color, #00ccff);
+      margin-bottom: 4px;
+    }
+    .modal-title-block p {
+      font-size: 12px;
+      opacity: 0.6;
+      line-height: 1.6;
+    }
+
+    #modal-close {
+      margin-left: auto;
+      background: transparent;
+      border: 1px solid #444;
+      color: #888;
+      font-size: 20px;
+      width: 36px; height: 36px;
+      border-radius: 4px;
+      cursor: pointer;
+      align-self: flex-start;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+    #modal-close:hover { border-color: var(--modal-color); color: var(--modal-color); }
+
+    #modal-body { padding: 24px; }
+
+    .modal-section {
+      margin-bottom: 28px;
+      border: 1px solid #1e1e2e;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .modal-section-title {
+      background: #13131f;
+      padding: 10px 16px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      color: var(--modal-color, #00ccff);
+      letter-spacing: 2px;
+      border-bottom: 1px solid #1e1e2e;
+    }
+    .modal-section-body {
+      padding: 16px;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    .modal-section-body ul { padding-left: 18px; }
+    .modal-section-body li { margin-bottom: 6px; }
+    .modal-section-body strong { color: var(--modal-color, #00ccff); }
+
+    .electron-diagram {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .shell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .shell-label { font-size: 10px; opacity: 0.5; }
+    .shell-electrons {
+      display: flex; gap: 3px; flex-wrap: wrap; justify-content: center;
+    }
+    .electron-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--modal-color, #00ccff);
+      box-shadow: 0 0 4px var(--modal-color, #00ccff);
+    }
+    .shell-arrow { font-size: 18px; opacity: 0.3; }
+
+    #tooltip {
+      position: fixed;
+      background: #111;
+      border: 1px solid currentColor;
+      color: #0f0;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 12px;
+      padding: 10px 14px;
+      border-radius: 4px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s;
+      z-index: 999;
+      max-width: 200px;
+    }
+    #tooltip.show { opacity: 1; }
